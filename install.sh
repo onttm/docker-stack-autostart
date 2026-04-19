@@ -61,6 +61,8 @@ echo
 echo -e "${YELLOW}── Docker Compose ────────────────────────────────────────${NC}"
 COMPOSE_FILE=$(prompt_required "compose" "Path to docker-compose file")
 COMPOSE_PROFILES=$(prompt "profiles" "Profiles to start (space-separated, leave blank for none)" "")
+# Tip: include any profiles that define services your target containers depend_on,
+# even if those services are already running (e.g. 'core' for gluetun/network deps).
 
 echo
 echo -e "${YELLOW}── Core Containers ───────────────────────────────────────${NC}"
